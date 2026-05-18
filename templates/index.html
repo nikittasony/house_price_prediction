@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI EstateVision</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="main-container">
+
+    <div class="left-section">
+
+        <h1>🏡 AI EstateVision</h1>
+
+        <p class="tagline">
+            Predict luxury property values with intelligent AI analysis
+        </p>
+
+        <div class="result-card">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+
+    </div>
+
+    <div class="form-container">
+
+        <h2>Property Details</h2>
+
+        <form action="/predict" method="POST">
+
+            <div class="grid">
+
+                <div class="input-group">
+                    <label>Overall Quality (1-10)</label>
+                    <input type="number" name="OverallQual" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Year Built</label>
+                    <input type="number" name="YearBuilt" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Garage Capacity</label>
+                    <input type="number" name="GarageCars" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Kitchen Quality</label>
+                    <select name="KitchenQual">
+
+                        <option>Poor</option>
+                        <option>Fair</option>
+                        <option selected>Typical</option>
+                        <option>Good</option>
+                        <option>Excellent</option>
+
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Total Rooms</label>
+                    <input type="number" name="TotRmsAbvGrd" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Bedrooms</label>
+                    <input type="number" name="BedroomAbvGr" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Bathrooms</label>
+                    <input type="number" name="FullBath" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Lot Area</label>
+                    <input type="number" name="LotArea" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Living Area</label>
+                    <input type="number" name="GrLivArea" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Basement Area</label>
+                    <input type="number" name="TotalBsmtSF" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Fireplaces</label>
+                    <input type="number" name="Fireplaces" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Sale Condition</label>
+
+                    <select name="SaleCondition">
+
+                        <option>Normal</option>
+                        <option>Abnormal</option>
+                        <option>Partial</option>
+                        <option>Family</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Area Type</label>
+
+                    <select name="Neighborhood">
+
+                        <option>Urban</option>
+                        <option>Suburban</option>
+                        <option>Peaceful</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Predict Best Price
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
